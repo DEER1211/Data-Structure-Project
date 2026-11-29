@@ -13,6 +13,7 @@ namespace Data_Structure_B_Trio_Plenger
         private int height;
         private Node left;
         private Node right;
+        private int hama; 
         #endregion
 
         #region Constructor 
