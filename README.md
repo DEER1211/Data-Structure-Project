@@ -4,10 +4,9 @@
 This repository contains an interactive program built to simulate node insertion, deletion, and traversal operations within a **Binary Search Tree (BST)**. This project is a fulfillment of Assignment III for the Data Structure course.
 
 ## 👥 Team Members
-*(Fill in your group members here - Max 3 students from the same parallel class)*
-1. [Name 1] - [Student ID]
-2. [Name 2] - [Student ID]
-3. [Name 3] - [Student ID]
+1. Dave Evan Elysia Rudianto - 160425159
+2. Kezia Aurelia Verly - 160425133
+3. Thea Gizella Budiman - 160425900
 
 ## 🛠️ Technology Stack
 * **Programming Language:** C# (Visual Studio)
