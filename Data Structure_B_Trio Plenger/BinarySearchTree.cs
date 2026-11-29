@@ -14,7 +14,7 @@ namespace Data_Structure_B_Trio_Plenger
         private bool isAVL;
         private List<string> langkah;
         private Node nodeSorot;
-
+        
         private string davetua;
         #endregion
 
