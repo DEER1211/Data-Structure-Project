@@ -14,6 +14,7 @@ namespace Data_Structure_B_Trio_Plenger
         private bool isAVL;
         private List<string> langkah;
         private Node nodeSorot;
+        private List<Node> searchTrack;
         #endregion
 
         #region Constructor
@@ -23,6 +24,7 @@ namespace Data_Structure_B_Trio_Plenger
             this.IsAVL = newIsAVL;
             this.Langkah = new List<string>();
             this.NodeSorot = null; 
+            this.SearchTrack = new List<Node>();
         }
         #endregion
 
@@ -31,6 +33,7 @@ namespace Data_Structure_B_Trio_Plenger
         public bool IsAVL { get => isAVL; set => isAVL = value; }
         public List<string> Langkah { get => langkah; set => langkah = value; }
         public Node NodeSorot { get => nodeSorot; set => nodeSorot = value; }
+        public List<Node> SearchTrack { get => searchTrack; set => searchTrack = value; }
         #endregion
 
         #region Method 
@@ -127,33 +130,27 @@ namespace Data_Structure_B_Trio_Plenger
         {
             int bf = node.BalanceFactor();
 
-            if (bf < -1) 
+            if (bf > 1) 
             {
-                if (node.Left.BalanceFactor() > 0)
+                if (node.Left != null && node.Left.BalanceFactor() < 0)
                 {
-                    this.Langkah.Add("Node " + node.Data + " tidak seimbang (BF = " + bf + "), kasus Left-Right: rotasi kiri pada " + node.Left.Data + ", lalu rotasi kanan pada " + node.Data);
+                    this.Langkah.Add("Node " + node.Data + " kasus Left-Right: rotasi kiri pada " + node.Left.Data);
                     node.Left = this.RotasiKiri(node.Left);
                 }
-                else
-                {
-                    this.Langkah.Add("Node " + node.Data + " tidak seimbang (BF = " + bf + "), kasus Left-Left: rotasi kanan pada " + node.Data);
-                }
+
+                this.Langkah.Add("Rotasi kanan pada " + node.Data);
                 node = this.RotasiKanan(node);
-                this.Langkah.Add("Setelah rotasi, node " + node.Data + " jadi akar subtree ini (height = " + node.Height + ")");
             }
-            else if (bf > 1) 
+            else if (bf < -1) 
             {
-                if (node.Right.BalanceFactor() < 0)
+                if (node.Right != null && node.Right.BalanceFactor() > 0)
                 {
-                    this.Langkah.Add("Node " + node.Data + " tidak seimbang (BF = " + bf + "), kasus Right-Left: rotasi kanan pada " + node.Right.Data + ", lalu rotasi kiri pada " + node.Data);
+                    this.Langkah.Add("Node " + node.Data + " kasus Right-Left: rotasi kanan pada " + node.Right.Data);
                     node.Right = this.RotasiKanan(node.Right);
                 }
-                else
-                {
-                    this.Langkah.Add("Node " + node.Data + " tidak seimbang (BF = " + bf + "), kasus Right-Right: rotasi kiri pada " + node.Data);
-                }
-                node = this.RotasiKiri(node);
-                this.Langkah.Add("Setelah rotasi, node " + node.Data + " jadi akar subtree ini (height = " + node.Height + ")");
+
+                this.Langkah.Add("Rotasi kiri pada " + node.Data);
+                node = this.RotasiKiri(node); 
             }
             return node;
         }
@@ -292,6 +289,7 @@ namespace Data_Structure_B_Trio_Plenger
         {
             bool hasil = false;
             this.Langkah.Clear();
+            this.SearchTrack.Clear();
             this.NodeSorot = null;
 
             Node bantu = this.Root;
@@ -302,6 +300,8 @@ namespace Data_Structure_B_Trio_Plenger
 
             while (bantu != null && !hasil)
             {
+                this.SearchTrack.Add(bantu); 
+
                 if (nilai == bantu.Data)
                 {
                     this.Langkah.Add("Bandingkan " + nilai + " dengan " + bantu.Data + ": sama, nilai ditemukan");

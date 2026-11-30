@@ -150,34 +150,60 @@ namespace Data_Structure_B_Trio_Plenger
             }
         }
 
-        private void buttonSearch_Click(object sender, EventArgs e)
+        private async void buttonSearch_Click(object sender, EventArgs e)
         {
             int nilai;
 
             if (int.TryParse(textBoxNilai.Text, out nilai))
             {
-                bool hasil = tree.Search(nilai);
+                buttonSearch.Enabled = false;
 
+                bool hasil = tree.Search(nilai);
                 TampilkanLangkah();
+                UpdateTraversal();
+
+                foreach (Node n in tree.SearchTrack)
+                {
+                    tree.NodeSorot = n;
+                    panelTree.Invalidate();
+                    await Task.Delay(1500);
+                }
 
                 if (hasil == true)
                 {
-                    listBoxOut.Items.Add("Nilai " + nilai + " ditemukan");
-
+                    listBoxOut.Items.Add("\nNilai " + nilai + " ditemukan");
                     MessageBox.Show("Nilai " + nilai + " ditemukan!");
                 }
                 else
                 {
-                    listBoxOut.Items.Add("Nilai " + nilai + " tidak ditemukan");
-
+                    tree.NodeSorot = null;
+                    panelTree.Invalidate();
+                    listBoxOut.Items.Add("\nNilai " + nilai + " tidak ditemukan");
                     MessageBox.Show("Nilai " + nilai + " tidak ditemukan!");
                 }
 
-                UpdateTraversal();
-                panelTree.Invalidate();
-
-                textBoxNilai.Clear();
+                textBoxNilai.Enabled = true;
                 textBoxNilai.Focus();
+                buttonSearch.Enabled = true;
+
+                //if (hasil == true)
+                //{
+                //    listBoxOut.Items.Add("Nilai " + nilai + " ditemukan");
+
+                //    MessageBox.Show("Nilai " + nilai + " ditemukan!");
+                //}
+                //else
+                //{
+                //    listBoxOut.Items.Add("Nilai " + nilai + " tidak ditemukan");
+
+                //    MessageBox.Show("Nilai " + nilai + " tidak ditemukan!");
+                //}
+
+                //UpdateTraversal();
+                //panelTree.Invalidate();
+
+                //textBoxNilai.Clear();
+                //textBoxNilai.Focus();
             }
             else
             {
@@ -393,6 +419,11 @@ namespace Data_Structure_B_Trio_Plenger
                 UpdateTraversal();
                 panelTree.Invalidate();
             }
+        }
+
+        private void progressBar1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
