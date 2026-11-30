@@ -12,6 +12,8 @@ namespace Data_Structure_B_Trio_Plenger
 {
     public partial class Form1 : Form
     {
+        int diameter = 40;
+
         public Form1()
         {
             InitializeComponent();
@@ -235,7 +237,7 @@ namespace Data_Structure_B_Trio_Plenger
                 g.DrawLine(
                     Pens.Black,
                     x,
-                    y + 20,
+                    y + diameter / 20, // kalau pakai 20 nanti waktu lagi balancing nodenya gambar nodenya bisa aja dibawah parentnya 
                     xKiri,
                     yKiri - 20
                 );
@@ -250,7 +252,7 @@ namespace Data_Structure_B_Trio_Plenger
                 g.DrawLine(
                     Pens.Black,
                     x,
-                    y + 20,
+                    y + diameter / 2,
                     xKanan,
                     yKanan - 20
                 );
@@ -276,8 +278,6 @@ namespace Data_Structure_B_Trio_Plenger
 
             int x = HitungX(posisiNode, jumlahNode);
             int y = HitungY(level);
-
-            int diameter = 40;
 
             Brush brushNode = Brushes.LightBlue;
 
@@ -374,6 +374,25 @@ namespace Data_Structure_B_Trio_Plenger
             UpdateTraversal();
 
             panelTree.Invalidate();
+        }
+
+        private void checkBoxModeAVL_CheckedChanged(object sender, EventArgs e) // supaya otomatis ubah jadi AVL Tree walau ga insert atau delete data
+        {
+            if (checkBoxModeAVL.Checked && tree.Root != null)
+            {
+                List<Node> curNode = tree.Preorder();
+                tree = new BinarySearchTree(true);
+
+                foreach(Node n in curNode)
+                {
+                    tree.Insert(n.Data);
+                }
+
+                TampilkanLangkah();
+                listBoxOut.Items.Add("Tree di rebalance menjadi AVL Tree");
+                UpdateTraversal();
+                panelTree.Invalidate();
+            }
         }
     }
 }

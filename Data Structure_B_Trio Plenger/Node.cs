@@ -59,7 +59,9 @@ namespace Data_Structure_B_Trio_Plenger
             {
                 tinggiKanan = this.Right.Height;
             }
-            return tinggiKanan - tinggiKiri; 
+            // return tinggiKanan - tinggiKiri;
+            // di ppt katanya sih kiri - kanan
+            return tinggiKiri - tinggiKanan;
         }
 
         public void UpdateHeight()
