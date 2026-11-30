@@ -48,6 +48,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.progressBar1 = new System.Windows.Forms.ProgressBar();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -75,7 +76,7 @@
             // buttonInsert
             // 
             this.buttonInsert.Location = new System.Drawing.Point(156, 34);
-            this.buttonInsert.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonInsert.Margin = new System.Windows.Forms.Padding(4);
             this.buttonInsert.Name = "buttonInsert";
             this.buttonInsert.Size = new System.Drawing.Size(100, 28);
             this.buttonInsert.TabIndex = 2;
@@ -86,7 +87,7 @@
             // textBoxNilai
             // 
             this.textBoxNilai.Location = new System.Drawing.Point(55, 34);
-            this.textBoxNilai.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBoxNilai.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxNilai.Name = "textBoxNilai";
             this.textBoxNilai.Size = new System.Drawing.Size(92, 22);
             this.textBoxNilai.TabIndex = 3;
@@ -94,7 +95,7 @@
             // buttonDelete
             // 
             this.buttonDelete.Location = new System.Drawing.Point(264, 34);
-            this.buttonDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonDelete.Margin = new System.Windows.Forms.Padding(4);
             this.buttonDelete.Name = "buttonDelete";
             this.buttonDelete.Size = new System.Drawing.Size(100, 28);
             this.buttonDelete.TabIndex = 4;
@@ -105,7 +106,7 @@
             // buttonSearch
             // 
             this.buttonSearch.Location = new System.Drawing.Point(372, 34);
-            this.buttonSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonSearch.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSearch.Name = "buttonSearch";
             this.buttonSearch.Size = new System.Drawing.Size(100, 28);
             this.buttonSearch.TabIndex = 5;
@@ -116,7 +117,7 @@
             // buttonReset
             // 
             this.buttonReset.Location = new System.Drawing.Point(480, 34);
-            this.buttonReset.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.buttonReset.Margin = new System.Windows.Forms.Padding(4);
             this.buttonReset.Name = "buttonReset";
             this.buttonReset.Size = new System.Drawing.Size(100, 28);
             this.buttonReset.TabIndex = 6;
@@ -128,7 +129,7 @@
             // 
             this.checkBoxModeAVL.AutoSize = true;
             this.checkBoxModeAVL.Location = new System.Drawing.Point(588, 38);
-            this.checkBoxModeAVL.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.checkBoxModeAVL.Margin = new System.Windows.Forms.Padding(4);
             this.checkBoxModeAVL.Name = "checkBoxModeAVL";
             this.checkBoxModeAVL.Size = new System.Drawing.Size(92, 20);
             this.checkBoxModeAVL.TabIndex = 7;
@@ -139,7 +140,7 @@
             // panelTree
             // 
             this.panelTree.Location = new System.Drawing.Point(20, 70);
-            this.panelTree.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelTree.Margin = new System.Windows.Forms.Padding(4);
             this.panelTree.Name = "panelTree";
             this.panelTree.Size = new System.Drawing.Size(485, 330);
             this.panelTree.TabIndex = 8;
@@ -147,10 +148,11 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.progressBar1);
             this.panel1.Controls.Add(this.listBoxOut);
             this.panel1.Controls.Add(this.label3);
             this.panel1.Location = new System.Drawing.Point(513, 69);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(423, 331);
             this.panel1.TabIndex = 9;
@@ -160,7 +162,7 @@
             this.listBoxOut.FormattingEnabled = true;
             this.listBoxOut.ItemHeight = 16;
             this.listBoxOut.Location = new System.Drawing.Point(4, 31);
-            this.listBoxOut.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.listBoxOut.Margin = new System.Windows.Forms.Padding(4);
             this.listBoxOut.Name = "listBoxOut";
             this.listBoxOut.Size = new System.Drawing.Size(408, 292);
             this.listBoxOut.TabIndex = 1;
@@ -185,7 +187,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.label4);
             this.panel2.Location = new System.Drawing.Point(20, 407);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(404, 132);
             this.panel2.TabIndex = 10;
@@ -203,7 +205,7 @@
             // textBox3
             // 
             this.textBox3.Location = new System.Drawing.Point(89, 95);
-            this.textBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox3.Margin = new System.Windows.Forms.Padding(4);
             this.textBox3.Name = "textBox3";
             this.textBox3.Size = new System.Drawing.Size(296, 22);
             this.textBox3.TabIndex = 5;
@@ -211,7 +213,7 @@
             // textBox2
             // 
             this.textBox2.Location = new System.Drawing.Point(89, 63);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox2.Margin = new System.Windows.Forms.Padding(4);
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(296, 22);
             this.textBox2.TabIndex = 4;
@@ -219,7 +221,7 @@
             // textBox1
             // 
             this.textBox1.Location = new System.Drawing.Point(89, 31);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(4);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(296, 22);
             this.textBox1.TabIndex = 3;
@@ -254,6 +256,15 @@
             this.label4.TabIndex = 0;
             this.label4.Text = "Preorder";
             // 
+            // progressBar1
+            // 
+            this.progressBar1.Location = new System.Drawing.Point(3, 31);
+            this.progressBar1.Name = "progressBar1";
+            this.progressBar1.Size = new System.Drawing.Size(409, 23);
+            this.progressBar1.TabIndex = 11;
+            this.progressBar1.Visible = false;
+            this.progressBar1.Click += new System.EventHandler(this.progressBar1_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -270,7 +281,7 @@
             this.Controls.Add(this.buttonInsert);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.Text = "FormMain";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -305,6 +316,7 @@
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.TextBox textBox2;
         private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.ProgressBar progressBar1;
     }
 }
 
