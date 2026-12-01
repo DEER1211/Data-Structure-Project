@@ -164,7 +164,7 @@
             // 
             // progressBar1
             // 
-            this.progressBar1.Location = new System.Drawing.Point(5, 265);
+            this.progressBar1.Location = new System.Drawing.Point(15, 33);
             this.progressBar1.Name = "progressBar1";
             this.progressBar1.Size = new System.Drawing.Size(409, 23);
             this.progressBar1.TabIndex = 11;
