@@ -421,7 +421,7 @@ namespace Data_Structure_B_Trio_Plenger
             }
         }
 
-        private void progressBar1_Click(object sender, EventArgs e)
+        private void textBoxNilai_TextChanged(object sender, EventArgs e)
         {
 
         }
