@@ -57,11 +57,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(352, 9);
+            this.label1.Font = new System.Drawing.Font("Modern No. 20", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(198, 9);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(473, 29);
+            this.label1.Size = new System.Drawing.Size(683, 38);
             this.label1.TabIndex = 0;
             this.label1.Text = "Visualisasi Binary Search Tree dan AVL";
             // 
@@ -69,7 +69,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(13, 52);
+            this.label2.Location = new System.Drawing.Point(28, 71);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(55, 22);
@@ -79,7 +79,7 @@
             // buttonInsert
             // 
             this.buttonInsert.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonInsert.Location = new System.Drawing.Point(258, 45);
+            this.buttonInsert.Location = new System.Drawing.Point(322, 67);
             this.buttonInsert.Margin = new System.Windows.Forms.Padding(4);
             this.buttonInsert.Name = "buttonInsert";
             this.buttonInsert.Size = new System.Drawing.Size(109, 33);
@@ -91,17 +91,17 @@
             // textBoxNilai
             // 
             this.textBoxNilai.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxNilai.Location = new System.Drawing.Point(73, 49);
+            this.textBoxNilai.Location = new System.Drawing.Point(75, 69);
             this.textBoxNilai.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxNilai.Name = "textBoxNilai";
-            this.textBoxNilai.Size = new System.Drawing.Size(177, 28);
+            this.textBoxNilai.Size = new System.Drawing.Size(242, 28);
             this.textBoxNilai.TabIndex = 3;
             this.textBoxNilai.TextChanged += new System.EventHandler(this.textBoxNilai_TextChanged);
             // 
             // buttonDelete
             // 
             this.buttonDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonDelete.Location = new System.Drawing.Point(375, 44);
+            this.buttonDelete.Location = new System.Drawing.Point(439, 66);
             this.buttonDelete.Margin = new System.Windows.Forms.Padding(4);
             this.buttonDelete.Name = "buttonDelete";
             this.buttonDelete.Size = new System.Drawing.Size(100, 34);
@@ -113,7 +113,7 @@
             // buttonSearch
             // 
             this.buttonSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonSearch.Location = new System.Drawing.Point(483, 44);
+            this.buttonSearch.Location = new System.Drawing.Point(547, 66);
             this.buttonSearch.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSearch.Name = "buttonSearch";
             this.buttonSearch.Size = new System.Drawing.Size(100, 34);
@@ -125,7 +125,7 @@
             // buttonReset
             // 
             this.buttonReset.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonReset.Location = new System.Drawing.Point(591, 44);
+            this.buttonReset.Location = new System.Drawing.Point(655, 66);
             this.buttonReset.Margin = new System.Windows.Forms.Padding(4);
             this.buttonReset.Name = "buttonReset";
             this.buttonReset.Size = new System.Drawing.Size(100, 34);
@@ -138,7 +138,7 @@
             // 
             this.checkBoxModeAVL.AutoSize = true;
             this.checkBoxModeAVL.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxModeAVL.Location = new System.Drawing.Point(710, 49);
+            this.checkBoxModeAVL.Location = new System.Drawing.Point(774, 71);
             this.checkBoxModeAVL.Margin = new System.Windows.Forms.Padding(4);
             this.checkBoxModeAVL.Name = "checkBoxModeAVL";
             this.checkBoxModeAVL.Size = new System.Drawing.Size(115, 26);
@@ -150,7 +150,7 @@
             // panelTree
             // 
             this.panelTree.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panelTree.Location = new System.Drawing.Point(22, 98);
+            this.panelTree.Location = new System.Drawing.Point(18, 106);
             this.panelTree.Margin = new System.Windows.Forms.Padding(4);
             this.panelTree.Name = "panelTree";
             this.panelTree.Size = new System.Drawing.Size(485, 448);
@@ -163,7 +163,7 @@
             this.panel1.Controls.Add(this.listBoxOut);
             this.panel1.Controls.Add(this.label3);
             this.panel1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panel1.Location = new System.Drawing.Point(515, 97);
+            this.panel1.Location = new System.Drawing.Point(511, 105);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(577, 449);
@@ -171,7 +171,7 @@
             // 
             // progressBar1
             // 
-            this.progressBar1.Location = new System.Drawing.Point(3, 31);
+            this.progressBar1.Location = new System.Drawing.Point(15, 33);
             this.progressBar1.Name = "progressBar1";
             this.progressBar1.Size = new System.Drawing.Size(409, 23);
             this.progressBar1.TabIndex = 11;
@@ -191,7 +191,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(11, 11);
+            this.label3.Location = new System.Drawing.Point(11, 8);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(152, 22);
@@ -208,7 +208,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Controls.Add(this.label4);
             this.panel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.panel2.Location = new System.Drawing.Point(20, 555);
+            this.panel2.Location = new System.Drawing.Point(16, 563);
             this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(487, 132);
@@ -281,7 +281,7 @@
             // 
             // flowLayoutPanel1
             // 
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(625, 623);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(511, 561);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(200, 100);
             this.flowLayoutPanel1.TabIndex = 11;
@@ -290,7 +290,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1172, 710);
+            this.ClientSize = new System.Drawing.Size(1102, 713);
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
