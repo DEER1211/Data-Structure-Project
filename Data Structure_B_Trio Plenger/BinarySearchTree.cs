@@ -160,6 +160,7 @@ namespace Data_Structure_B_Trio_Plenger
         {
             bool hasil = false;
             this.Langkah.Clear();
+            this.SearchTrack.Clear();
             this.NodeSorot = null;
 
             if (this.CariNode(nilai) != null)
@@ -180,6 +181,7 @@ namespace Data_Structure_B_Trio_Plenger
             {
                 Node baru = new Node(nilai);
                 this.NodeSorot = baru;
+                this.SearchTrack.Add(baru);
                 if (this.Root == null)
                 {
                     this.Langkah.Add("Pohon masih kosong, node " + nilai + " menjadi root");
@@ -191,6 +193,7 @@ namespace Data_Structure_B_Trio_Plenger
                 return baru;
             }
 
+            this.SearchTrack.Add(node);
             if (nilai < node.Data)
             {
                 this.Langkah.Add("Bandingkan " + nilai + " dengan " + node.Data + ": " + nilai + " < " + node.Data + ", turun ke anak kiri");
