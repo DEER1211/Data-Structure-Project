@@ -57,29 +57,32 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(501, 9);
+            this.label1.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(376, 9);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(245, 16);
+            this.label1.Size = new System.Drawing.Size(513, 35);
             this.label1.TabIndex = 0;
             this.label1.Text = "Visualisasi Binary Search Tree dan AVL";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(316, 38);
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(315, 55);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(40, 16);
+            this.label2.Size = new System.Drawing.Size(52, 20);
             this.label2.TabIndex = 1;
             this.label2.Text = "Nilai: ";
             // 
             // buttonInsert
             // 
-            this.buttonInsert.Location = new System.Drawing.Point(456, 34);
+            this.buttonInsert.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonInsert.Location = new System.Drawing.Point(466, 48);
             this.buttonInsert.Margin = new System.Windows.Forms.Padding(4);
             this.buttonInsert.Name = "buttonInsert";
-            this.buttonInsert.Size = new System.Drawing.Size(100, 28);
+            this.buttonInsert.Size = new System.Drawing.Size(100, 36);
             this.buttonInsert.TabIndex = 2;
             this.buttonInsert.Text = "Insert";
             this.buttonInsert.UseVisualStyleBackColor = true;
@@ -87,7 +90,7 @@
             // 
             // textBoxNilai
             // 
-            this.textBoxNilai.Location = new System.Drawing.Point(355, 34);
+            this.textBoxNilai.Location = new System.Drawing.Point(365, 55);
             this.textBoxNilai.Margin = new System.Windows.Forms.Padding(4);
             this.textBoxNilai.Name = "textBoxNilai";
             this.textBoxNilai.Size = new System.Drawing.Size(92, 22);
@@ -95,10 +98,11 @@
             // 
             // buttonDelete
             // 
-            this.buttonDelete.Location = new System.Drawing.Point(564, 34);
+            this.buttonDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonDelete.Location = new System.Drawing.Point(574, 48);
             this.buttonDelete.Margin = new System.Windows.Forms.Padding(4);
             this.buttonDelete.Name = "buttonDelete";
-            this.buttonDelete.Size = new System.Drawing.Size(100, 28);
+            this.buttonDelete.Size = new System.Drawing.Size(100, 36);
             this.buttonDelete.TabIndex = 4;
             this.buttonDelete.Text = "Delete";
             this.buttonDelete.UseVisualStyleBackColor = true;
@@ -106,10 +110,11 @@
             // 
             // buttonSearch
             // 
-            this.buttonSearch.Location = new System.Drawing.Point(672, 34);
+            this.buttonSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonSearch.Location = new System.Drawing.Point(682, 48);
             this.buttonSearch.Margin = new System.Windows.Forms.Padding(4);
             this.buttonSearch.Name = "buttonSearch";
-            this.buttonSearch.Size = new System.Drawing.Size(100, 28);
+            this.buttonSearch.Size = new System.Drawing.Size(100, 36);
             this.buttonSearch.TabIndex = 5;
             this.buttonSearch.Text = "Search";
             this.buttonSearch.UseVisualStyleBackColor = true;
@@ -117,10 +122,11 @@
             // 
             // buttonReset
             // 
-            this.buttonReset.Location = new System.Drawing.Point(780, 34);
+            this.buttonReset.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonReset.Location = new System.Drawing.Point(790, 48);
             this.buttonReset.Margin = new System.Windows.Forms.Padding(4);
             this.buttonReset.Name = "buttonReset";
-            this.buttonReset.Size = new System.Drawing.Size(100, 28);
+            this.buttonReset.Size = new System.Drawing.Size(100, 36);
             this.buttonReset.TabIndex = 6;
             this.buttonReset.Text = "Reset";
             this.buttonReset.UseVisualStyleBackColor = true;
@@ -129,10 +135,11 @@
             // checkBoxModeAVL
             // 
             this.checkBoxModeAVL.AutoSize = true;
-            this.checkBoxModeAVL.Location = new System.Drawing.Point(888, 38);
+            this.checkBoxModeAVL.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxModeAVL.Location = new System.Drawing.Point(898, 52);
             this.checkBoxModeAVL.Margin = new System.Windows.Forms.Padding(4);
             this.checkBoxModeAVL.Name = "checkBoxModeAVL";
-            this.checkBoxModeAVL.Size = new System.Drawing.Size(92, 20);
+            this.checkBoxModeAVL.Size = new System.Drawing.Size(115, 26);
             this.checkBoxModeAVL.TabIndex = 7;
             this.checkBoxModeAVL.Text = "Mode AVL";
             this.checkBoxModeAVL.UseVisualStyleBackColor = true;
@@ -141,7 +148,7 @@
             // panelTree
             // 
             this.panelTree.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelTree.Location = new System.Drawing.Point(20, 70);
+            this.panelTree.Location = new System.Drawing.Point(20, 92);
             this.panelTree.Margin = new System.Windows.Forms.Padding(4);
             this.panelTree.Name = "panelTree";
             this.panelTree.Size = new System.Drawing.Size(702, 471);
@@ -156,7 +163,7 @@
             this.panel1.Controls.Add(this.progressBar1);
             this.panel1.Controls.Add(this.listBoxOut);
             this.panel1.Controls.Add(this.label3);
-            this.panel1.Location = new System.Drawing.Point(730, 70);
+            this.panel1.Location = new System.Drawing.Point(730, 92);
             this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(423, 471);
@@ -165,7 +172,7 @@
             // labelStatus
             // 
             this.labelStatus.AutoSize = true;
-            this.labelStatus.Location = new System.Drawing.Point(188, 299);
+            this.labelStatus.Location = new System.Drawing.Point(6, 291);
             this.labelStatus.Name = "labelStatus";
             this.labelStatus.Size = new System.Drawing.Size(44, 16);
             this.labelStatus.TabIndex = 12;
@@ -200,6 +207,7 @@
             // 
             // textBox3
             // 
+            this.textBox3.BackColor = System.Drawing.SystemColors.Control;
             this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textBox3.Location = new System.Drawing.Point(89, 99);
             this.textBox3.Margin = new System.Windows.Forms.Padding(4);
@@ -209,6 +217,7 @@
             // 
             // textBox2
             // 
+            this.textBox2.BackColor = System.Drawing.SystemColors.Control;
             this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textBox2.Location = new System.Drawing.Point(89, 67);
             this.textBox2.Margin = new System.Windows.Forms.Padding(4);
@@ -218,6 +227,7 @@
             // 
             // textBox1
             // 
+            this.textBox1.BackColor = System.Drawing.SystemColors.Control;
             this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textBox1.Location = new System.Drawing.Point(89, 35);
             this.textBox1.Margin = new System.Windows.Forms.Padding(4);
@@ -262,10 +272,10 @@
             this.progressBar1.Size = new System.Drawing.Size(408, 23);
             this.progressBar1.TabIndex = 11;
             this.progressBar1.Visible = false;
-            this.progressBar1.Click += new System.EventHandler(this.progressBar1_Click);
             // 
             // listBoxOut
             // 
+            this.listBoxOut.BackColor = System.Drawing.SystemColors.Control;
             this.listBoxOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.listBoxOut.FormattingEnabled = true;
             this.listBoxOut.ItemHeight = 16;
@@ -285,12 +295,13 @@
             this.label3.Size = new System.Drawing.Size(152, 22);
             this.label3.TabIndex = 0;
             this.label3.Text = "Langkah Operasi:";
+            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1166, 554);
+            this.ClientSize = new System.Drawing.Size(1166, 594);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panelTree);
             this.Controls.Add(this.checkBoxModeAVL);
@@ -303,7 +314,7 @@
             this.Controls.Add(this.label1);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
-            this.Text = "FormMain";
+            this.Text = "FormBinaryTree";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();

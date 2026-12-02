@@ -10,6 +10,7 @@ namespace Data_Structure_B_Trio_Plenger
 {
     public partial class Form1 : Form
     {
+        System.Media.SoundPlayer suaraPop = new System.Media.SoundPlayer(Properties.Resources.Pop);
         int diameter = 40;
         Node nodeHide = null;
 
@@ -76,7 +77,7 @@ namespace Data_Structure_B_Trio_Plenger
                         progressBar1.Value += 1;
                     }
 
-                    SystemSounds.Beep.Play(); // Audio saat menelusuri node
+                    suaraPop.Play(); // Audio saat menelusuri node
                     await Task.Delay(DapatkanKecepatan());
                 }
 
@@ -100,11 +101,11 @@ namespace Data_Structure_B_Trio_Plenger
                 {
                     listBoxOut.Items.Add(" ✓ Insert " + nilai + " berhasil!");
                     listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
-                    SystemSounds.Asterisk.Play(); // Audio sukses
+                    suaraPop.Play(); // Audio sukses
                 }
                 else
                 {
-                    SystemSounds.Hand.Play(); // Audio gagal (duplikat)
+                    suaraPop.Play(); // Audio gagal (duplikat)
                 }
 
                 await Task.Delay(1000);
@@ -216,7 +217,14 @@ namespace Data_Structure_B_Trio_Plenger
 
                     for (int i = 0; i < pohonLama.SearchTrack.Count; i++)
                     {
-                        tree.NodeSorot = tree.SearchTrack.Count > i ? tree.SearchTrack[i] : pohonLama.SearchTrack[i];
+                        if (tree.SearchTrack.Count > i)
+                        {
+                            tree.NodeSorot = tree.SearchTrack[i];
+                        }
+                        else
+                        {
+                            tree.NodeSorot = pohonLama.SearchTrack[i];
+                        }
                         panelTree.Invalidate();
 
                         if (progressBar1.Value < progressBar1.Maximum)
@@ -226,7 +234,7 @@ namespace Data_Structure_B_Trio_Plenger
                             progressBar1.Value += 1;
                         }
 
-                        SystemSounds.Beep.Play(); // Audio saat menelusuri node
+                        suaraPop.Play(); // Audio saat menelusuri node
                         await Task.Delay(DapatkanKecepatan());
                     }
 
@@ -237,7 +245,7 @@ namespace Data_Structure_B_Trio_Plenger
                     labelStatus.Refresh();
                     panelTree.Invalidate();
 
-                    SystemSounds.Exclamation.Play(); // Suara peringatan merah
+                    suaraPop.Play(); // Suara peringatan merah
                     await Task.Delay(1500);
 
                     nodeHapus = null;
@@ -265,12 +273,12 @@ namespace Data_Structure_B_Trio_Plenger
                 if (hasil == true)
                 {
                     listBoxOut.Items.Add(" ✓ Delete " + nilai + " berhasil!");
-                    SystemSounds.Asterisk.Play(); // Audio sukses
+                    suaraPop.Play(); // Audio sukses
                 }
                 else
                 {
                     listBoxOut.Items.Add(" ❌ Nilai " + nilai + " tidak ditemukan!");
-                    SystemSounds.Hand.Play(); // Audio gagal
+                    suaraPop.Play(); // Audio gagal
                 }
                 listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
 
@@ -336,7 +344,7 @@ namespace Data_Structure_B_Trio_Plenger
                         progressBar1.Value += 1;
                     }
 
-                    SystemSounds.Beep.Play(); // Audio saat menelusuri node
+                    suaraPop.Play(); // Audio saat menelusuri node
                     await Task.Delay(DapatkanKecepatan());
                 }
 
@@ -356,12 +364,12 @@ namespace Data_Structure_B_Trio_Plenger
                 if (hasil == true)
                 {
                     listBoxOut.Items.Add(" ✓ Nilai " + nilai + " ditemukan!");
-                    SystemSounds.Asterisk.Play(); // Audio sukses
+                    suaraPop.Play(); // Audio sukses
                 }
                 else
                 {
                     listBoxOut.Items.Add(" ❌ Nilai " + nilai + " tidak ditemukan!");
-                    SystemSounds.Hand.Play(); // Audio gagal
+                    suaraPop.Play(); // Audio gagal
                 }
 
                 listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
@@ -410,7 +418,7 @@ namespace Data_Structure_B_Trio_Plenger
                 progressBar1.Value = i;
                 progressBar1.Refresh();
 
-                SystemSounds.Beep.Play(); // Audio beep pelan beruntun saat loading reset
+                suaraPop.Play(); // Audio beep pelan beruntun saat loading reset
                 await Task.Delay(200);
             }
 
@@ -424,7 +432,7 @@ namespace Data_Structure_B_Trio_Plenger
 
             panelTree.Invalidate();
 
-            SystemSounds.Asterisk.Play(); // Audio sukses
+            suaraPop.Play(); // Audio sukses
 
             labelStatus.Text = "Done!";
             labelStatus.Refresh();
@@ -461,8 +469,22 @@ namespace Data_Structure_B_Trio_Plenger
                     int xKiri = HitungX(posisiKiri, jumlahNode);
                     int yKiri = HitungY(level + 1);
 
-                    Pen penGaris = (node.Left == tree.NodeSorot) ? new Pen(Color.DarkOrange, 3) :
-                                   (node.Left.Data == nodeHapus?.Data) ? new Pen(Color.Red, 3) : Pens.Black;
+                    Pen penGaris;
+
+                    if (node.Left == tree.NodeSorot)
+                    {
+                        penGaris = new Pen(Color.DarkOrange, 3);
+                    }
+                    else if (node.Left.Data == nodeHapus?.Data)
+                    {
+                        penGaris = new Pen(Color.Red, 3);
+                    }
+                    else
+                    {
+                        penGaris = Pens.Black;
+                    }
+
+                    g.DrawLine(penGaris, x, y, xKiri, yKiri);
                     g.DrawLine(penGaris, x, y, xKiri, yKiri);
                 }
 
@@ -472,8 +494,22 @@ namespace Data_Structure_B_Trio_Plenger
                     int xKanan = HitungX(posisiKanan, jumlahNode);
                     int yKanan = HitungY(level + 1);
 
-                    Pen penGaris = (node.Right == tree.NodeSorot) ? new Pen(Color.DarkOrange, 3) :
-                                   (node.Right.Data == nodeHapus?.Data) ? new Pen(Color.Red, 3) : Pens.Black;
+                    Pen penGaris;
+
+                    if (node.Right == tree.NodeSorot)
+                    {
+                        penGaris = new Pen(Color.DarkOrange, 3);
+                    }
+                    else if (node.Right.Data == nodeHapus?.Data)
+                    {
+                        penGaris = new Pen(Color.Red, 3);
+                    }
+                    else
+                    {
+                        penGaris = Pens.Black;
+                    }
+
+                    g.DrawLine(penGaris, x, y, xKanan, yKanan);
                     g.DrawLine(penGaris, x, y, xKanan, yKanan);
                 }
             }
@@ -612,7 +648,7 @@ namespace Data_Structure_B_Trio_Plenger
                 UpdateTraversal();
                 panelTree.Invalidate();
 
-                SystemSounds.Asterisk.Play(); // Audio sukses
+                suaraPop.Play(); // Audio sukses
 
                 labelStatus.Text = "Done!";
                 labelStatus.Refresh();
@@ -629,7 +665,7 @@ namespace Data_Structure_B_Trio_Plenger
             }
         }
 
-        private void progressBar1_Click(object sender, EventArgs e)
+        private void label3_Click(object sender, EventArgs e)
         {
 
         }
