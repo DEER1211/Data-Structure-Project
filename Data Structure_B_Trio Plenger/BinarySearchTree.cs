@@ -1,116 +1,74 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Data_Structure_B_Trio_Plenger
 {
     public class BinarySearchTree
     {
-        #region Data member 
         private Node root;
         private bool isAVL;
         private List<string> langkah;
         private Node nodeSorot;
         private List<Node> searchTrack;
-        #endregion
 
-        #region Constructor
         public BinarySearchTree(bool newIsAVL)
         {
             this.Root = null;
             this.IsAVL = newIsAVL;
             this.Langkah = new List<string>();
-            this.NodeSorot = null; 
+            this.NodeSorot = null;
             this.SearchTrack = new List<Node>();
         }
-        #endregion
 
-        #region Property 
         public Node Root { get => root; set => root = value; }
         public bool IsAVL { get => isAVL; set => isAVL = value; }
         public List<string> Langkah { get => langkah; set => langkah = value; }
         public Node NodeSorot { get => nodeSorot; set => nodeSorot = value; }
         public List<Node> SearchTrack { get => searchTrack; set => searchTrack = value; }
-        #endregion
 
-        #region Method 
-        public int JumlahNode()
-        {
-            return this.HitungNode(this.Root); 
-        }
-        
-        public int TinggiPohon()
-        {
-            int hasil = 0; 
-            if (this.Root != null)
-            {
-                hasil = this.Root.Height; 
-            }
-            return hasil; 
-        }
+        public int JumlahNode() => this.HitungNode(this.Root);
+
+        public int TinggiPohon() => this.Root != null ? this.Root.Height : 0;
 
         private int HitungNode(Node node)
         {
-            int hasil = 0; 
-            if (node != null)
-            {
-                hasil = 1 + this.HitungNode(node.Left) + this.HitungNode(node.Right); 
-            }
-            return hasil;   
+            if (node == null) return 0;
+            return 1 + this.HitungNode(node.Left) + this.HitungNode(node.Right);
         }
 
-        // helper
         private Node CariNode(int nilai)
         {
-            Node bantu = this.Root; 
+            Node bantu = this.Root;
             while (bantu != null && bantu.Data != nilai)
             {
-                if (nilai < bantu.Data)
-                {
-                    bantu = bantu.Left; 
-                }
-                else
-                {
-                    bantu = bantu.Right;
-                }
+                bantu = nilai < bantu.Data ? bantu.Left : bantu.Right;
             }
-            return bantu; 
+            return bantu;
         }
 
         private Node NodeMin(Node node)
         {
-            Node bantu = node; 
-            while(bantu.Left != null)
-            {
-                bantu = bantu.Left; 
-            }
-            return bantu; 
+            Node bantu = node;
+            while (bantu.Left != null) bantu = bantu.Left;
+            return bantu;
         }
 
         private string CatatUpdate(Node node)
         {
-            string hasil;
-            hasil = "Update Node: " + node.Data +
-                    "\nHeight: " + node.Height +
-                    "\nBalance Factor: " + node.BalanceFactor();
-            return hasil; 
+            return " ⚙ Update Node " + node.Data + "  |  Height: " + node.Height + "  |  BF: " + node.BalanceFactor();
         }
 
-        // Rotasi AVL 
         private Node RotasiKanan(Node y)
         {
-            Node x = y.Left; 
+            Node x = y.Left;
             Node t2 = x.Right;
 
             x.Right = y;
-            y.Left = t2; 
+            y.Left = t2;
 
-            y.UpdateHeight();   
+            y.UpdateHeight();
             x.UpdateHeight();
-            return x; 
+            return x;
         }
 
         private Node RotasiKiri(Node x)
@@ -130,32 +88,29 @@ namespace Data_Structure_B_Trio_Plenger
         {
             int bf = node.BalanceFactor();
 
-            if (bf > 1) 
+            if (bf > 1)
             {
                 if (node.Left != null && node.Left.BalanceFactor() < 0)
                 {
-                    this.Langkah.Add("Node " + node.Data + " kasus Left-Right: rotasi kiri pada " + node.Left.Data);
+                    this.Langkah.Add(" 🔄 Kasus Left-Right: Rotasi Kiri pada node " + node.Left.Data);
                     node.Left = this.RotasiKiri(node.Left);
                 }
-
-                this.Langkah.Add("Rotasi kanan pada " + node.Data);
+                this.Langkah.Add(" 🔄 Rotasi Kanan pada node " + node.Data);
                 node = this.RotasiKanan(node);
             }
-            else if (bf < -1) 
+            else if (bf < -1)
             {
                 if (node.Right != null && node.Right.BalanceFactor() > 0)
                 {
-                    this.Langkah.Add("Node " + node.Data + " kasus Right-Left: rotasi kanan pada " + node.Right.Data);
+                    this.Langkah.Add(" 🔄 Kasus Right-Left: Rotasi Kanan pada node " + node.Right.Data);
                     node.Right = this.RotasiKanan(node.Right);
                 }
-
-                this.Langkah.Add("Rotasi kiri pada " + node.Data);
-                node = this.RotasiKiri(node); 
+                this.Langkah.Add(" 🔄 Rotasi Kiri pada node " + node.Data);
+                node = this.RotasiKiri(node);
             }
             return node;
         }
 
-        // Operasi
         public bool Insert(int nilai)
         {
             bool hasil = false;
@@ -165,7 +120,7 @@ namespace Data_Structure_B_Trio_Plenger
 
             if (this.CariNode(nilai) != null)
             {
-                this.Langkah.Add("Nilai " + nilai + " sudah ada di pohon, BST tidak menerima nilai duplikat");
+                this.Langkah.Add(" ❌ Nilai " + nilai + " duplikat, BST menolak data yang sama.");
             }
             else
             {
@@ -183,35 +138,28 @@ namespace Data_Structure_B_Trio_Plenger
                 this.NodeSorot = baru;
                 this.SearchTrack.Add(baru);
                 if (this.Root == null)
-                {
-                    this.Langkah.Add("Pohon masih kosong, node " + nilai + " menjadi root");
-                }
+                    this.Langkah.Add(" 🎯 Pohon kosong, node " + nilai + " menjadi Root.");
                 else
-                {
-                    this.Langkah.Add("Ketemu posisi kosong, untuk node " + nilai + " di sini");
-                }
+                    this.Langkah.Add(" 🎯 Posisi ditemukan! Node " + nilai + " disisipkan di sini.");
                 return baru;
             }
 
             this.SearchTrack.Add(node);
             if (nilai < node.Data)
             {
-                this.Langkah.Add("Bandingkan " + nilai + " dengan " + node.Data + ": " + nilai + " < " + node.Data + ", turun ke anak kiri");
+                this.Langkah.Add(" ↳ Bandingkan " + nilai + " dgn " + node.Data + " (" + nilai + " < " + node.Data + ")  ➔  Turun ke Kiri");
                 node.Left = this.InsertRekursif(node.Left, nilai);
             }
             else
             {
-                this.Langkah.Add("Bandingkan " + nilai + " dengan " + node.Data + ": " + nilai + " > " + node.Data + ", turun ke anak kanan");
+                this.Langkah.Add(" ↳ Bandingkan " + nilai + " dgn " + node.Data + " (" + nilai + " > " + node.Data + ")  ➔  Turun ke Kanan");
                 node.Right = this.InsertRekursif(node.Right, nilai);
             }
 
             node.UpdateHeight();
             this.Langkah.Add(this.CatatUpdate(node));
 
-            if (this.IsAVL)
-            {
-                node = this.Rebalance(node);
-            }
+            if (this.IsAVL) node = this.Rebalance(node);
             return node;
         }
 
@@ -219,11 +167,12 @@ namespace Data_Structure_B_Trio_Plenger
         {
             bool hasil = false;
             this.Langkah.Clear();
+            this.SearchTrack.Clear(); 
             this.NodeSorot = null;
 
             if (this.CariNode(nilai) == null)
             {
-                this.Langkah.Add("Nilai " + nilai + " tidak ditemukan, tidak ada node yang dihapus");
+                this.Langkah.Add(" ❌ Nilai " + nilai + " tidak ditemukan.");
             }
             else
             {
@@ -235,45 +184,43 @@ namespace Data_Structure_B_Trio_Plenger
 
         private Node DeleteRekursif(Node node, int nilai)
         {
-            if (node == null)
-            {
-                return null;
-            }
+            if (node == null) return null;
+
+            this.SearchTrack.Add(node);
 
             if (nilai < node.Data)
             {
-                this.Langkah.Add("Bandingkan " + nilai + " dengan " + node.Data + ": " + nilai + " < " + node.Data + ", cari di anak kiri");
+                this.Langkah.Add(" ↳ Cari " + nilai + " dgn " + node.Data + "  ➔  Cari di Kiri");
                 node.Left = this.DeleteRekursif(node.Left, nilai);
             }
             else if (nilai > node.Data)
             {
-                this.Langkah.Add("Bandingkan " + nilai + " dengan " + node.Data + ": " + nilai + " > " + node.Data + ", cari di anak kanan");
+                this.Langkah.Add(" ↳ Cari " + nilai + " dgn " + node.Data + "  ➔  Cari di Kanan");
                 node.Right = this.DeleteRekursif(node.Right, nilai);
             }
             else
             {
-                this.Langkah.Add("Node " + node.Data + " ditemukan");
+                this.Langkah.Add(" 🎯 Node " + node.Data + " ditemukan untuk dihapus!");
                 if (node.Left == null && node.Right == null)
                 {
-                    this.Langkah.Add("Node " + node.Data + " adalah leaf (tanpa anak), langsung dihapus");
+                    this.Langkah.Add(" ✂ Node " + node.Data + " dihapus (Leaf).");
                     return null;
                 }
                 else if (node.Left == null)
                 {
-                    this.Langkah.Add("Node " + node.Data + " hanya punya anak kanan (" + node.Right.Data + "), digantikan oleh anak kanannya");
+                    this.Langkah.Add(" ✂ Node " + node.Data + " digantikan anak kanannya.");
                     return node.Right;
                 }
                 else if (node.Right == null)
                 {
-                    this.Langkah.Add("Node " + node.Data + " hanya punya anak kiri (" + node.Left.Data + "), digantikan oleh anak kirinya");
+                    this.Langkah.Add(" ✂ Node " + node.Data + " digantikan anak kirinya.");
                     return node.Left;
                 }
                 else
                 {
                     Node pengganti = this.NodeMin(node.Right);
-                    this.Langkah.Add("Node " + node.Data + " punya dua anak, ambil successor inorder (nilai terkecil di subtree kanan) = " + pengganti.Data);
+                    this.Langkah.Add(" 🔄 Node punya 2 anak. Mengambil Successor Inorder = " + pengganti.Data);
                     node.Data = pengganti.Data;
-                    this.Langkah.Add("Nilai node diganti menjadi " + pengganti.Data + ", lalu hapus node successor aslinya di subtree kanan");
                     node.Right = this.DeleteRekursif(node.Right, pengganti.Data);
                 }
             }
@@ -281,10 +228,7 @@ namespace Data_Structure_B_Trio_Plenger
             node.UpdateHeight();
             this.Langkah.Add(this.CatatUpdate(node));
 
-            if (this.IsAVL)
-            {
-                node = this.Rebalance(node);
-            }
+            if (this.IsAVL) node = this.Rebalance(node);
             return node;
         }
 
@@ -296,41 +240,36 @@ namespace Data_Structure_B_Trio_Plenger
             this.NodeSorot = null;
 
             Node bantu = this.Root;
-            if (bantu == null)
-            {
-                this.Langkah.Add("Pohon masih kosong");
-            }
+            if (bantu == null) this.Langkah.Add(" ⚠ Pohon masih kosong.");
 
             while (bantu != null && !hasil)
             {
-                this.SearchTrack.Add(bantu); 
+                this.SearchTrack.Add(bantu);
 
                 if (nilai == bantu.Data)
                 {
-                    this.Langkah.Add("Bandingkan " + nilai + " dengan " + bantu.Data + ": sama, nilai ditemukan");
+                    this.Langkah.Add(" ✓ Nilai " + nilai + " sama dengan " + bantu.Data + ". Ditemukan!");
                     this.NodeSorot = bantu;
                     hasil = true;
                 }
                 else if (nilai < bantu.Data)
                 {
-                    this.Langkah.Add("Bandingkan " + nilai + " dengan " + bantu.Data + ": " + nilai + " < " + bantu.Data + ", ke anak kiri");
+                    this.Langkah.Add(" ↳ " + nilai + " < " + bantu.Data + "  ➔  Lanjut ke Kiri");
                     bantu = bantu.Left;
                 }
                 else
                 {
-                    this.Langkah.Add("Bandingkan " + nilai + " dengan " + bantu.Data + ": " + nilai + " > " + bantu.Data + ", ke anak kanan");
+                    this.Langkah.Add(" ↳ " + nilai + " > " + bantu.Data + "  ➔  Lanjut ke Kanan");
                     bantu = bantu.Right;
                 }
             }
 
             if (!hasil && this.Root != null)
-            {
-                this.Langkah.Add("Sampai di node kosong (null), nilai " + nilai + " tidak ada di pohon");
-            }
+                this.Langkah.Add(" ❌ Mencapai ujung (null). Nilai " + nilai + " tidak ada.");
+
             return hasil;
         }
 
-        // Traversal
         public List<Node> Preorder()
         {
             List<Node> hasil = new List<Node>();
@@ -381,6 +320,5 @@ namespace Data_Structure_B_Trio_Plenger
                 hasil.Add(node);
             }
         }
-        #endregion 
     }
 }
