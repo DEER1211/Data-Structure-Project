@@ -295,7 +295,6 @@
             this.label3.Size = new System.Drawing.Size(152, 22);
             this.label3.TabIndex = 0;
             this.label3.Text = "Langkah Operasi:";
-            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // Form1
             // 

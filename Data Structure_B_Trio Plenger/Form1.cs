@@ -10,7 +10,6 @@ namespace Data_Structure_B_Trio_Plenger
 {
     public partial class Form1 : Form
     {
-        System.Media.SoundPlayer suaraPop = new System.Media.SoundPlayer(Properties.Resources.Pop);
         int diameter = 40;
         Node nodeHide = null;
 
@@ -34,18 +33,26 @@ namespace Data_Structure_B_Trio_Plenger
             if (int.TryParse(textBoxNilai.Text, out nilai))
             {
                 buttonInsert.Enabled = false;
-                tree.IsAVL = checkBoxModeAVL.Checked;
                 listBoxOut.Items.Clear();
 
-                bool hasil = tree.Insert(nilai);
+                BinarySearchTree treeAsli = tree;
+                treeAsli.IsAVL = checkBoxModeAVL.Checked;
 
-                if (hasil == true && tree.SearchTrack.Count > 0)
-                    nodeHide = tree.SearchTrack.Last();
+                BinarySearchTree pohonSementara = new BinarySearchTree(false);
+                foreach (Node n in treeAsli.Preorder()) pohonSementara.Insert(n.Data);
 
-                if (tree.SearchTrack.Count > 0)
+                bool hasil = treeAsli.Insert(nilai);
+                pohonSementara.Insert(nilai);
+
+                tree = pohonSementara;
+
+                if (hasil == true && pohonSementara.SearchTrack.Count > 0)
+                    nodeHide = pohonSementara.SearchTrack.Last();
+
+                if (pohonSementara.SearchTrack.Count > 0)
                 {
                     progressBar1.Minimum = 0;
-                    progressBar1.Maximum = Math.Max(1, tree.SearchTrack.Count - 1);
+                    progressBar1.Maximum = Math.Max(1, pohonSementara.SearchTrack.Count - 1);
                     progressBar1.Value = 0;
                     progressBar1.Visible = true;
                     progressBar1.Refresh();
@@ -55,19 +62,18 @@ namespace Data_Structure_B_Trio_Plenger
                     labelStatus.Refresh();
                 }
 
-                int indexLangkah = 0;
+                int idxLangkah = 0;
 
-                for (int i = 0; i < tree.SearchTrack.Count - 1; i++)
+                for (int i = 0; i < pohonSementara.SearchTrack.Count - 1; i++)
                 {
-                    Node n = tree.SearchTrack[i];
-                    tree.NodeSorot = n;
+                    tree.NodeSorot = pohonSementara.SearchTrack[i];
                     panelTree.Invalidate();
 
-                    if (indexLangkah < tree.Langkah.Count)
+                    if (idxLangkah < treeAsli.Langkah.Count)
                     {
-                        listBoxOut.Items.Add(tree.Langkah[indexLangkah]);
+                        listBoxOut.Items.Add(treeAsli.Langkah[idxLangkah]);
                         listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
-                        indexLangkah++;
+                        idxLangkah++;
                     }
 
                     if (progressBar1.Value < progressBar1.Maximum)
@@ -77,7 +83,6 @@ namespace Data_Structure_B_Trio_Plenger
                         progressBar1.Value += 1;
                     }
 
-                    suaraPop.Play(); // Audio saat menelusuri node
                     await Task.Delay(DapatkanKecepatan());
                 }
 
@@ -85,28 +90,52 @@ namespace Data_Structure_B_Trio_Plenger
                 nodeHide = null;
                 panelTree.Invalidate();
 
-                if (tree.SearchTrack.Count > 0)
+                while (idxLangkah < treeAsli.Langkah.Count && !treeAsli.Langkah[idxLangkah].Contains("Update") && !treeAsli.Langkah[idxLangkah].Contains("Rotasi") && !treeAsli.Langkah[idxLangkah].Contains("Kasus"))
                 {
-                    labelStatus.Text = "Done!";
-                    labelStatus.Refresh();
-                }
-                while (indexLangkah < tree.Langkah.Count)
-                {
-                    listBoxOut.Items.Add(tree.Langkah[indexLangkah]);
+                    listBoxOut.Items.Add(treeAsli.Langkah[idxLangkah]);
                     listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
-                    indexLangkah++;
+                    idxLangkah++;
+                }
+
+                if (hasil)
+                {
+                    await Task.Delay(1200);
+                }
+
+                tree = treeAsli;
+                tree.NodeSorot = null;
+
+                bool adaRotasi = false;
+
+                while (idxLangkah < treeAsli.Langkah.Count)
+                {
+                    string teksLangkah = treeAsli.Langkah[idxLangkah];
+                    listBoxOut.Items.Add(teksLangkah);
+                    listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
+
+                    if (teksLangkah.Contains("Rotasi") || teksLangkah.Contains("Kasus"))
+                    {
+                        adaRotasi = true;
+                        panelTree.Invalidate();
+                        await Task.Delay(1500);
+                    }
+                    idxLangkah++;
+                }
+
+                if (adaRotasi || !hasil)
+                {
+                    panelTree.Invalidate();
                 }
 
                 if (hasil == true)
                 {
                     listBoxOut.Items.Add(" ✓ Insert " + nilai + " berhasil!");
-                    listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
-                    suaraPop.Play(); // Audio sukses
                 }
                 else
                 {
-                    suaraPop.Play(); // Audio gagal (duplikat)
+                    listBoxOut.Items.Add(" ❌ Nilai " + nilai + " gagal (duplikat)!");
                 }
+                listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
 
                 await Task.Delay(1000);
 
@@ -217,15 +246,14 @@ namespace Data_Structure_B_Trio_Plenger
 
                     for (int i = 0; i < pohonLama.SearchTrack.Count; i++)
                     {
-                        if (tree.SearchTrack.Count > i)
-                        {
-                            tree.NodeSorot = tree.SearchTrack[i];
-                        }
-                        else
-                        {
-                            tree.NodeSorot = pohonLama.SearchTrack[i];
-                        }
+                        tree.NodeSorot = tree.SearchTrack.Count > i ? tree.SearchTrack[i] : pohonLama.SearchTrack[i];
                         panelTree.Invalidate();
+
+                        if (i < pohonLama.Langkah.Count)
+                        {
+                            listBoxOut.Items.Add(pohonLama.Langkah[i]);
+                            listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
+                        }
 
                         if (progressBar1.Value < progressBar1.Maximum)
                         {
@@ -234,7 +262,6 @@ namespace Data_Structure_B_Trio_Plenger
                             progressBar1.Value += 1;
                         }
 
-                        suaraPop.Play(); // Audio saat menelusuri node
                         await Task.Delay(DapatkanKecepatan());
                     }
 
@@ -245,15 +272,36 @@ namespace Data_Structure_B_Trio_Plenger
                     labelStatus.Refresh();
                     panelTree.Invalidate();
 
-                    suaraPop.Play(); // Suara peringatan merah
                     await Task.Delay(1500);
 
                     nodeHapus = null;
                 }
 
                 bool hasil = tree.Delete(nilai);
-
                 tree.NodeSorot = null;
+
+                int idxLangkah = ditemukan ? (pohonLama.SearchTrack.Count - 1) : 0;
+
+                while (idxLangkah < tree.Langkah.Count)
+                {
+                    string teksLangkah = tree.Langkah[idxLangkah];
+                    listBoxOut.Items.Add(teksLangkah);
+                    listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
+
+                    if (teksLangkah.Contains("dihapus") || teksLangkah.Contains("digantikan") || teksLangkah.Contains("Successor"))
+                    {
+                        panelTree.Invalidate();
+                        await Task.Delay(1000);
+                    }
+                    else if (teksLangkah.Contains("Rotasi") || teksLangkah.Contains("Kasus"))
+                    {
+                        panelTree.Invalidate();
+                        await Task.Delay(1500);
+                    }
+
+                    idxLangkah++;
+                }
+
                 panelTree.Invalidate();
 
                 if (tree.SearchTrack.Count > 0 || ditemukan)
@@ -262,23 +310,13 @@ namespace Data_Structure_B_Trio_Plenger
                     labelStatus.Refresh();
                 }
 
-                int indexLangkah = 0;
-                while (indexLangkah < tree.Langkah.Count)
-                {
-                    listBoxOut.Items.Add(tree.Langkah[indexLangkah]);
-                    listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
-                    indexLangkah++;
-                }
-
                 if (hasil == true)
                 {
                     listBoxOut.Items.Add(" ✓ Delete " + nilai + " berhasil!");
-                    suaraPop.Play(); // Audio sukses
                 }
                 else
                 {
                     listBoxOut.Items.Add(" ❌ Nilai " + nilai + " tidak ditemukan!");
-                    suaraPop.Play(); // Audio gagal
                 }
                 listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
 
@@ -344,7 +382,6 @@ namespace Data_Structure_B_Trio_Plenger
                         progressBar1.Value += 1;
                     }
 
-                    suaraPop.Play(); // Audio saat menelusuri node
                     await Task.Delay(DapatkanKecepatan());
                 }
 
@@ -364,12 +401,10 @@ namespace Data_Structure_B_Trio_Plenger
                 if (hasil == true)
                 {
                     listBoxOut.Items.Add(" ✓ Nilai " + nilai + " ditemukan!");
-                    suaraPop.Play(); // Audio sukses
                 }
                 else
                 {
                     listBoxOut.Items.Add(" ❌ Nilai " + nilai + " tidak ditemukan!");
-                    suaraPop.Play(); // Audio gagal
                 }
 
                 listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
@@ -418,7 +453,6 @@ namespace Data_Structure_B_Trio_Plenger
                 progressBar1.Value = i;
                 progressBar1.Refresh();
 
-                suaraPop.Play(); // Audio beep pelan beruntun saat loading reset
                 await Task.Delay(200);
             }
 
@@ -432,7 +466,6 @@ namespace Data_Structure_B_Trio_Plenger
 
             panelTree.Invalidate();
 
-            suaraPop.Play(); // Audio sukses
 
             labelStatus.Text = "Done!";
             labelStatus.Refresh();
@@ -617,23 +650,7 @@ namespace Data_Structure_B_Trio_Plenger
 
                 listBoxOut.Items.Clear();
 
-                for (int i = 0; i <= 100; i += 20)
-                {
-                    progressBar1.Value = i;
-                    progressBar1.Refresh();
-                    await Task.Delay(200);
-                }
-
-                List<Node> curNode = tree.Preorder();
-                tree = new BinarySearchTree(checkBoxModeAVL.Checked);
-
-                foreach (Node n in curNode)
-                {
-                    tree.Insert(n.Data);
-                }
-
-                TampilkanLangkah();
-
+                // 1. KITA PINDAHKAN PENULISAN AWAL KE SINI AGAR LANGSUNG MUNCUL
                 if (checkBoxModeAVL.Checked)
                 {
                     listBoxOut.Items.Add(" 🔄 Mode AVL Aktif:");
@@ -645,10 +662,48 @@ namespace Data_Structure_B_Trio_Plenger
                     listBoxOut.Items.Add("     ↳Tree diubah menjadi BST");
                 }
 
+                for (int i = 0; i <= 100; i += 20)
+                {
+                    progressBar1.Value = i;
+                    progressBar1.Refresh();
+                    await Task.Delay(200);
+                }
+
+                List<Node> curNode = tree.Preorder();
+                tree = new BinarySearchTree(checkBoxModeAVL.Checked);
+
+                // Hapus tulisan awal tadi, karena TampilkanLangkah() nanti akan meniban semuanya
+                tree.Langkah.Clear();
+
+                // Simpan log kustom kita ke dalam history langkah pohon
+                if (checkBoxModeAVL.Checked)
+                {
+                    tree.Langkah.Add(" 🔄 Mode AVL Aktif:");
+                    tree.Langkah.Add("     ↳ Tree diubah & diseimbangkan");
+                }
+                else
+                {
+                    tree.Langkah.Add(" 🔄 Mode AVL Non-aktif: ");
+                    tree.Langkah.Add("     ↳ Tree diubah menjadi BST");
+                }
+
+                // 2. MASUKKAN DATA DAN LANGSUNG UPDATE LISTBOX PER ITERASI
+                foreach (Node n in curNode)
+                {
+                    tree.Insert(n.Data);
+
+                    // Panggil TampilkanLangkah di sini agar listbox ter-update setiap kali node masuk
+                    TampilkanLangkah();
+
+                    // Scroll ke bawah secara otomatis
+                    if (listBoxOut.Items.Count > 0)
+                    {
+                        listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
+                    }
+                }
+
                 UpdateTraversal();
                 panelTree.Invalidate();
-
-                suaraPop.Play(); // Audio sukses
 
                 labelStatus.Text = "Done!";
                 labelStatus.Refresh();
@@ -663,11 +718,6 @@ namespace Data_Structure_B_Trio_Plenger
             {
                 tree.IsAVL = checkBoxModeAVL.Checked;
             }
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
