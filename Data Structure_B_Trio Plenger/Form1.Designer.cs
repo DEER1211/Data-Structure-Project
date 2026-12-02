@@ -38,9 +38,7 @@
             this.checkBoxModeAVL = new System.Windows.Forms.CheckBox();
             this.panelTree = new System.Windows.Forms.Panel();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.progressBar1 = new System.Windows.Forms.ProgressBar();
-            this.listBoxOut = new System.Windows.Forms.ListBox();
-            this.label3 = new System.Windows.Forms.Label();
+            this.labelStatus = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.label7 = new System.Windows.Forms.Label();
             this.textBox3 = new System.Windows.Forms.TextBox();
@@ -49,7 +47,9 @@
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.labelStatus = new System.Windows.Forms.Label();
+            this.progressBar1 = new System.Windows.Forms.ProgressBar();
+            this.listBoxOut = new System.Windows.Forms.ListBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -162,36 +162,15 @@
             this.panel1.Size = new System.Drawing.Size(423, 471);
             this.panel1.TabIndex = 9;
             // 
-            // progressBar1
+            // labelStatus
             // 
-            this.progressBar1.Location = new System.Drawing.Point(15, 33);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(409, 23);
-            this.progressBar1.TabIndex = 11;
-            this.progressBar1.Visible = false;
-            this.progressBar1.Click += new System.EventHandler(this.progressBar1_Click);
-            // 
-            // listBoxOut
-            // 
-            this.listBoxOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.listBoxOut.FormattingEnabled = true;
-            this.listBoxOut.ItemHeight = 16;
-            this.listBoxOut.Location = new System.Drawing.Point(5, 34);
-            this.listBoxOut.Margin = new System.Windows.Forms.Padding(4);
-            this.listBoxOut.Name = "listBoxOut";
-            this.listBoxOut.Size = new System.Drawing.Size(408, 224);
-            this.listBoxOut.TabIndex = 1;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(11, 8);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(152, 22);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "Langkah Operasi:";
+            this.labelStatus.AutoSize = true;
+            this.labelStatus.Location = new System.Drawing.Point(188, 299);
+            this.labelStatus.Name = "labelStatus";
+            this.labelStatus.Size = new System.Drawing.Size(44, 16);
+            this.labelStatus.TabIndex = 12;
+            this.labelStatus.Text = "label8";
+            this.labelStatus.Visible = false;
             // 
             // panel2
             // 
@@ -276,14 +255,36 @@
             this.label4.TabIndex = 0;
             this.label4.Text = "Preorder";
             // 
-            // labelStatus
+            // progressBar1
             // 
-            this.labelStatus.AutoSize = true;
-            this.labelStatus.Location = new System.Drawing.Point(192, 291);
-            this.labelStatus.Name = "labelStatus";
-            this.labelStatus.Size = new System.Drawing.Size(44, 16);
-            this.labelStatus.TabIndex = 12;
-            this.labelStatus.Text = "label8";
+            this.progressBar1.Location = new System.Drawing.Point(5, 265);
+            this.progressBar1.Name = "progressBar1";
+            this.progressBar1.Size = new System.Drawing.Size(408, 23);
+            this.progressBar1.TabIndex = 11;
+            this.progressBar1.Visible = false;
+            this.progressBar1.Click += new System.EventHandler(this.progressBar1_Click);
+            // 
+            // listBoxOut
+            // 
+            this.listBoxOut.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listBoxOut.FormattingEnabled = true;
+            this.listBoxOut.ItemHeight = 16;
+            this.listBoxOut.Location = new System.Drawing.Point(5, 34);
+            this.listBoxOut.Margin = new System.Windows.Forms.Padding(4);
+            this.listBoxOut.Name = "listBoxOut";
+            this.listBoxOut.Size = new System.Drawing.Size(408, 224);
+            this.listBoxOut.TabIndex = 1;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(11, 8);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(152, 22);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "Langkah Operasi:";
             // 
             // Form1
             // 
