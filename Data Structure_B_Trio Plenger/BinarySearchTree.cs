@@ -90,23 +90,23 @@ namespace Data_Structure_B_Trio_Plenger
 
             if (bf > 1)
             {
-                if (node.Left != null && node.Left.BalanceFactor() < 0)
-                {
-                    this.Langkah.Add(" 🔄 Kasus Left-Right: Rotasi Kiri pada node " + node.Left.Data);
-                    node.Left = this.RotasiKiri(node.Left);
-                }
-                this.Langkah.Add(" 🔄 Rotasi Kanan pada node " + node.Data);
-                node = this.RotasiKanan(node);
-            }
-            else if (bf < -1)
-            {
-                if (node.Right != null && node.Right.BalanceFactor() > 0)
+                if (node.Right != null && node.Right.BalanceFactor() < 0)
                 {
                     this.Langkah.Add(" 🔄 Kasus Right-Left: Rotasi Kanan pada node " + node.Right.Data);
                     node.Right = this.RotasiKanan(node.Right);
                 }
                 this.Langkah.Add(" 🔄 Rotasi Kiri pada node " + node.Data);
                 node = this.RotasiKiri(node);
+            }
+            else if (bf < -1)
+            {
+                if (node.Left != null && node.Left.BalanceFactor() > 0)
+                {
+                    this.Langkah.Add(" 🔄 Kasus Left-Right: Rotasi Kiri pada node " + node.Left.Data);
+                    node.Left = this.RotasiKiri(node.Left);
+                }
+                this.Langkah.Add(" 🔄 Rotasi Kanan pada node " + node.Data);
+                node = this.RotasiKanan(node);
             }
             return node;
         }
@@ -167,7 +167,7 @@ namespace Data_Structure_B_Trio_Plenger
         {
             bool hasil = false;
             this.Langkah.Clear();
-            this.SearchTrack.Clear(); 
+            this.SearchTrack.Clear();
             this.NodeSorot = null;
 
             if (this.CariNode(nilai) == null)

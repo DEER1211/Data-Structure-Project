@@ -21,7 +21,7 @@ namespace Data_Structure_B_Trio_Plenger
             this.Data = newData;
             this.Height = 1;
             this.Left = null;
-            this.Right = null; 
+            this.Right = null;
         }
         #endregion
 
@@ -34,12 +34,12 @@ namespace Data_Structure_B_Trio_Plenger
             {
                 if (value < 1)
                 {
-                    throw new Exception("Height minimal 1"); 
+                    throw new Exception("Height minimal 1");
                 }
                 else
                 {
-                   height = value;
-                }                
+                    height = value;
+                }
             }
         }
         public Node Left { get => left; set => left = value; }
@@ -50,33 +50,31 @@ namespace Data_Structure_B_Trio_Plenger
         public int BalanceFactor()
         {
             int tinggiKiri = 0;
-            int tinggiKanan = 0; 
+            int tinggiKanan = 0;
             if (this.Left != null)
             {
-                tinggiKiri = this.Left.Height; 
+                tinggiKiri = this.Left.Height;
             }
             if (this.Right != null)
             {
                 tinggiKanan = this.Right.Height;
             }
-            // return tinggiKanan - tinggiKiri;
-            // di ppt katanya sih kiri - kanan
-            return tinggiKiri - tinggiKanan;
+            return tinggiKanan - tinggiKiri;
         }
 
         public void UpdateHeight()
         {
             int tinggiKiri = 0;
-            int tinggiKanan = 0; 
+            int tinggiKanan = 0;
             if (this.Left != null)
             {
-                tinggiKiri = this.Left.Height; 
+                tinggiKiri = this.Left.Height;
             }
             if (this.Right != null)
             {
-                tinggiKanan = this.Right.Height; 
+                tinggiKanan = this.Right.Height;
             }
-            this.Height = Math.Max(tinggiKiri, tinggiKanan) + 1; 
+            this.Height = Math.Max(tinggiKiri, tinggiKanan) + 1;
         }
         #endregion 
     }
