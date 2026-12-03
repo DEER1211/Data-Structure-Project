@@ -650,18 +650,6 @@ namespace Data_Structure_B_Trio_Plenger
 
                 listBoxOut.Items.Clear();
 
-                // 1. KITA PINDAHKAN PENULISAN AWAL KE SINI AGAR LANGSUNG MUNCUL
-                if (checkBoxModeAVL.Checked)
-                {
-                    listBoxOut.Items.Add(" 🔄 Mode AVL Aktif:");
-                    listBoxOut.Items.Add("     ↳ Tree diubah & diseimbangkan");
-                }
-                else
-                {
-                    listBoxOut.Items.Add(" 🔄 Mode AVL Non-aktif: ");
-                    listBoxOut.Items.Add("     ↳Tree diubah menjadi BST");
-                }
-
                 for (int i = 0; i <= 100; i += 20)
                 {
                     progressBar1.Value = i;
@@ -672,10 +660,8 @@ namespace Data_Structure_B_Trio_Plenger
                 List<Node> curNode = tree.Preorder();
                 tree = new BinarySearchTree(checkBoxModeAVL.Checked);
 
-                // Hapus tulisan awal tadi, karena TampilkanLangkah() nanti akan meniban semuanya
                 tree.Langkah.Clear();
 
-                // Simpan log kustom kita ke dalam history langkah pohon
                 if (checkBoxModeAVL.Checked)
                 {
                     tree.Langkah.Add(" 🔄 Mode AVL Aktif:");
@@ -687,15 +673,12 @@ namespace Data_Structure_B_Trio_Plenger
                     tree.Langkah.Add("     ↳ Tree diubah menjadi BST");
                 }
 
-                // 2. MASUKKAN DATA DAN LANGSUNG UPDATE LISTBOX PER ITERASI
                 foreach (Node n in curNode)
                 {
                     tree.Insert(n.Data);
 
-                    // Panggil TampilkanLangkah di sini agar listbox ter-update setiap kali node masuk
                     TampilkanLangkah();
 
-                    // Scroll ke bawah secara otomatis
                     if (listBoxOut.Items.Count > 0)
                     {
                         listBoxOut.TopIndex = listBoxOut.Items.Count - 1;
